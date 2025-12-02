@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.SongdaxinxiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.SongdaxinxiEntity" id="songdaxinxiMap">
+        <result property="dingdanbianhao" column="dingdanbianhao"/>
+        <result property="caipinmingcheng" column="caipinmingcheng"/>
+        <result property="zhanghao" column="zhanghao"/>
+        <result property="xingming" column="xingming"/>
+        <result property="shouji" column="shouji"/>
+        <result property="songdadifang" column="songdadifang"/>
+        <result property="paotuizhanghao" column="paotuizhanghao"/>
+        <result property="paotuixingming" column="paotuixingming"/>
+        <result property="songdashijian" column="songdashijian"/>
+        <result property="shouhuozhuangtai" column="shouhuozhuangtai"/>
+        <result property="beizhu" column="beizhu"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.SongdaxinxiView" >
+
+		SELECT  songdaxinxi.* FROM songdaxinxi  songdaxinxi 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.SongdaxinxiView" >
+		SELECT * FROM songdaxinxi  songdaxinxi <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
